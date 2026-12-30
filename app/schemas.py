@@ -29,7 +29,9 @@ class IngredientResponse(IngredientBase):
 
     model_config = ConfigDict(from_attributes=True)
 
-    id: int = Field(..., description="Уникальный идентификатор ингредиента", examples=[101])
+    id: int = Field(
+        ..., description="Уникальный идентификатор ингредиента", examples=[101]
+    )
 
 
 class RecipeCreate(BaseModel):
@@ -54,7 +56,10 @@ class RecipeCreate(BaseModel):
         min_length=1,
         description="Пошаговое текстовое описание приготовления",
         examples=[
-            "Отварите спагетти al dente. Обжарьте гуанчиале, смешайте желтки с пекорино и добавьте к пасте."
+            (
+                "???????? ???????? al dente. ???????? ?????????, "
+                "???????? ?????? ? ???????? ? ???????? ? ?????."
+            )
         ],
     )
     ingredients: list[IngredientCreate] = Field(
@@ -77,7 +82,9 @@ class RecipeListItem(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-    id: int = Field(..., description="ID рецепта для перехода на детальный экран", examples=[1])
+    id: int = Field(
+        ..., description="ID рецепта для перехода на детальный экран", examples=[1]
+    )
     title: str = Field(..., description="Название блюда", examples=["Паста Карбонара"])
     views: int = Field(
         ...,
@@ -109,7 +116,9 @@ class RecipeDetail(BaseModel):
     views: int = Field(
         ...,
         ge=0,
-        description="Актуальное количество просмотров (увеличивается на 1 при каждом GET /recipes/{recipe_id})",
+        description=(
+            "?????????? ?????????? " "(????????????? ?? 1 ??? GET /recipes/{recipe_id})"
+        ),
         examples=[43],
     )
     ingredients: list[IngredientResponse] = Field(
@@ -119,10 +128,20 @@ class RecipeDetail(BaseModel):
     description: str = Field(
         ...,
         description="Текстовое описание рецепта",
-        examples=["Отварите спагетти al dente. Обжарьте гуанчиале, смешайте желтки с пекорино и добавьте к пасте."],)
+        examples=[
+            (
+                "???????? ???????? al dente. ???????? ?????????, "
+                "???????? ?????? ? ???????? ? ???????? ? ?????."
+            )
+        ],
+    )
 
 
 class ErrorResponse(BaseModel):
     """Стандартная схема ошибки API."""
 
-    detail: str = Field(..., description="Описание причины ошибки", examples=["Рецепт с указанным ID не найден"])
+    detail: str = Field(
+        ...,
+        description="Описание причины ошибки",
+        examples=["Рецепт с указанным ID не найден"],
+    )

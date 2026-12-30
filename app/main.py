@@ -16,18 +16,18 @@ FRONTEND_GUIDE = """
 Сервис предоставляет REST API для двух основных экранов приложения кулинарной книги:
 
 1. **Первый экран (таблица всех рецептов)** — `GET /recipes`
-   - Возвращает массив объектов с полями: `id`, `title`, `views`, `cooking_time_minutes`.
-   - Сортировка выполняется на стороне сервера: сначала по убыванию `views` (популярные выше), при совпадении `views` — по возрастанию `cooking_time_minutes` (более быстрые блюда выше).
+    - ?????????? ??????: `id`, `title`, `views`, `cooking_time_minutes`.
+    - ??????????: ??????? `views` ?? ????????, ????? `cooking_time_minutes`.
    - Используйте `id` из строки таблицы для навигации на второй экран.
 
 2. **Второй экран (детальная страница рецепта)** — `GET /recipes/{recipe_id}`
-   - Каждый успешный запрос увеличивает счётчик `views` на `1` на стороне сервера и возвращает актуальное значение `views` в ответе.
-   - Возвращает `title`, `cooking_time_minutes`, `ingredients` (`id`, `name`, `amount`) и `description`.
+    - ??????????? `views` ?? `1` ?? ??????? ? ?????????? ?????????? ????????.
+    - ?????????? `title`, `cooking_time_minutes`, `ingredients`, `description`.
    - При несуществующем `recipe_id` возвращает `404 Not Found`.
 
 3. **Создание рецепта** — `POST /recipes`
-   - Принимает `title`, `cooking_time_minutes`, `description` и непустой массив `ingredients`.
-   - Создаёт рецепт с начальным значением `views = 0` и возвращает статус `201 Created` с созданной сущностью.
+    - ????????? `title`, `cooking_time_minutes`, `description`, `ingredients`.
+    - ??????? ?????? ? `views = 0` ? ?????????? `201 Created`.
 """
 
 
@@ -63,9 +63,8 @@ async def list_recipes(
     db: AsyncSession = Depends(get_db),
 ) -> list[RecipeListItem]:
     """Возвращает отсортированный список рецептов для таблицы."""
-    stmt = (
-        select(Recipe)
-        .order_by(Recipe.views.desc(), Recipe.cooking_time_minutes.asc(), Recipe.id.asc())
+    stmt = select(Recipe).order_by(
+        Recipe.views.desc(), Recipe.cooking_time_minutes.asc(), Recipe.id.asc()
     )
     result = await db.execute(stmt)
     recipes = result.scalars().all()
