@@ -63,9 +63,8 @@ async def list_recipes(
     db: AsyncSession = Depends(get_db),
 ) -> list[RecipeListItem]:
     """Возвращает отсортированный список рецептов для таблицы."""
-    stmt = (
-        select(Recipe)
-        .order_by(Recipe.views.desc(), Recipe.cooking_time_minutes.asc(), Recipe.id.asc())
+    stmt = select(Recipe).order_by(
+        Recipe.views.desc(), Recipe.cooking_time_minutes.asc(), Recipe.id.asc()
     )
     result = await db.execute(stmt)
     recipes = result.scalars().all()

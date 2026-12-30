@@ -29,7 +29,9 @@ class IngredientResponse(IngredientBase):
 
     model_config = ConfigDict(from_attributes=True)
 
-    id: int = Field(..., description="Уникальный идентификатор ингредиента", examples=[101])
+    id: int = Field(
+        ..., description="Уникальный идентификатор ингредиента", examples=[101]
+    )
 
 
 class RecipeCreate(BaseModel):
@@ -77,7 +79,9 @@ class RecipeListItem(BaseModel):
 
     model_config = ConfigDict(from_attributes=True)
 
-    id: int = Field(..., description="ID рецепта для перехода на детальный экран", examples=[1])
+    id: int = Field(
+        ..., description="ID рецепта для перехода на детальный экран", examples=[1]
+    )
     title: str = Field(..., description="Название блюда", examples=["Паста Карбонара"])
     views: int = Field(
         ...,
@@ -119,10 +123,17 @@ class RecipeDetail(BaseModel):
     description: str = Field(
         ...,
         description="Текстовое описание рецепта",
-        examples=["Отварите спагетти al dente. Обжарьте гуанчиале, смешайте желтки с пекорино и добавьте к пасте."],)
+        examples=[
+            "Отварите спагетти al dente. Обжарьте гуанчиале, смешайте желтки с пекорино и добавьте к пасте."
+        ],
+    )
 
 
 class ErrorResponse(BaseModel):
     """Стандартная схема ошибки API."""
 
-    detail: str = Field(..., description="Описание причины ошибки", examples=["Рецепт с указанным ID не найден"])
+    detail: str = Field(
+        ...,
+        description="Описание причины ошибки",
+        examples=["Рецепт с указанным ID не найден"],
+    )

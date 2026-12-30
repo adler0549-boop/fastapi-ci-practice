@@ -9,15 +9,23 @@ class Recipe(Base):
 
     __tablename__ = "recipes"
     __table_args__ = (
-        Index("ix_recipes_views_cooking_time", "views", "cooking_time_minutes"),)
+        Index("ix_recipes_views_cooking_time", "views", "cooking_time_minutes"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     title: Mapped[str] = mapped_column(String(200), nullable=False)
     cooking_time_minutes: Mapped[int] = mapped_column(Integer, nullable=False)
-    views: Mapped[int] = mapped_column(Integer, default=0, server_default="0", nullable=False)
+    views: Mapped[int] = mapped_column(
+        Integer, default=0, server_default="0", nullable=False
+    )
     description: Mapped[str] = mapped_column(Text, nullable=False)
 
-    ingredients: Mapped[list["Ingredient"]] = relationship("Ingredient", back_populates="recipe", cascade="all, delete-orphan", lazy="selectin",)
+    ingredients: Mapped[list["Ingredient"]] = relationship(
+        "Ingredient",
+        back_populates="recipe",
+        cascade="all, delete-orphan",
+        lazy="selectin",
+    )
 
 
 class Ingredient(Base):
@@ -26,7 +34,12 @@ class Ingredient(Base):
     __tablename__ = "ingredients"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    recipe_id: Mapped[int] = mapped_column(Integer, ForeignKey("recipes.id", ondelete="CASCADE"), nullable=False, index=True,)
+    recipe_id: Mapped[int] = mapped_column(
+        Integer,
+        ForeignKey("recipes.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
     name: Mapped[str] = mapped_column(String(120), nullable=False)
     amount: Mapped[str] = mapped_column(String(60), nullable=False)
 
